@@ -5,6 +5,9 @@
 <title>Térkép</title>
  
 <style>
+	body {
+    background-color: #4CAF50;
+}
 	#map {
     margin: 0 auto;
     height: 600px;
@@ -20,17 +23,20 @@
 <div id="map"></div>
 
 <script>
+let map;
+let vonal;
+
 function initMap() {
 
   const pozicio = {
-    lat: 47.5371191,
-    lng: 18.5899557
+    lat: 47.536804, 
+    lng: 18.595262
   };
 
-  const map = new google.maps.Map(
+   map = new google.maps.Map(
     document.getElementById("map"),
     {
-      zoom: 9,
+      zoom: 13,
       center: pozicio
     }
   );
@@ -41,9 +47,55 @@ const marker = new google.maps.Marker({
   icon: "https://maps.google.com/mapfiles/kml/shapes/homegardenbusiness.png"
 });
 
-  marker.addListener("click", () => {
-    alert("A markerre kattintottál!");
-  });
+const infoWindow = new google.maps.InfoWindow({
+  content: `
+    <div>
+      <h3>Az én tanyám(molnár tanya)</h3>
+    </div>
+  `
+});
+
+marker.addListener("click", () => {
+  infoWindow.open(map, marker);
+});
+}
+function mutatUtvonal() {
+
+    const utvonal = [
+        { lat: 47.5371191, lng: 18.5899557 },
+        { lat: 47.4920336, lng: 18.6174109 }
+    ];
+
+    vonal = new google.maps.Polyline({
+        path: utvonal,
+        geodesic: true,
+        strokeColor: "#FF0000",
+        strokeOpacity: 1.0,
+        strokeWeight: 4
+    });
+
+    vonal.setMap(map);
+ }
+ function elrejtUtvonal() {
+    if (vonal) {
+        vonal.setMap(null);
+    }
+const otthonMarker = new google.maps.Marker({
+    position: {
+        lat: 47.4920336,
+        lng: 18.6174109
+    },
+    map: map,
+    title: "Otthonom"
+});
+
+const otthonInfo = new google.maps.InfoWindow({
+    content: "<b>Otthonom</b>"
+});
+
+otthonMarker.addListener("click", () => {
+    otthonInfo.open(map, otthonMarker);
+});
 }
 
 </script>
@@ -52,5 +104,14 @@ const marker = new google.maps.Marker({
 src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBsbfYUGfwQl1uLmHiBjHm6wqCtw77O6rg&callback=initMap">
 </script>
 
+<div style="text-align:center; margin-top:15px;">
+    <button onclick="mutatUtvonal()">
+        Útvonal megjelenítése
+    </button>
+
+    <button onclick="elrejtUtvonal()">
+        Útvonal elrejtése
+    </button>
+</div>
 </body>
 </html>

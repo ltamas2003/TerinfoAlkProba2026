@@ -16,29 +16,52 @@
 
 <div id="map"></div>
 
+<h2>A libegő története</h2>
+
+<img src="libego.jpeg" alt="A Zugligeti libegő" width="400">
+<p><i>A Zugligeti libegő. Fotó: saját kép.</i></p>
+
+<p>A Zugligeti libegő a XII. kerületet köti össze a János-heggyel. 1970-ben nyílt meg, hossza 1040 méter, a két állomás közti szintkülönbség 262 méter.</p>
+
+<table border="1" cellpadding="6">
+  <tr><th>Adat</th><th>Érték</th></tr>
+  <tr><td>Megnyitás</td><td>1970</td></tr>
+  <tr><td>Hossz</td><td>1040 m</td></tr>
+  <tr><td>Szintkülönbség</td><td>262 m</td></tr>
+  <tr><td>Menetidő</td><td>kb. 15 perc</td></tr>
+  <tr><td>Építési költség</td><td>14 millió Ft</td></tr>
+</table>
+
+<h3>Időrend</h3>
+<ul>
+  <li><b>1933</b> – Hantos István függővasút-terve, nem épült meg.</li>
+  <li><b>1967–68</b> – A XII. kerületi tanács döntött az építésről.</li>
+  <li><b>1969. március 24.</b> – Megkezdődött az építés.</li>
+  <li><b>1970</b> – Megnyílt a libegő.</li>
+  <li><b>1979</b> – Új drótkötél.</li>
+  <li><b>1991–92</b> – Felújítás, osztrák kötél.</li>
+</ul>
+
+<p>Forrás: BKV, a Zugligeti libegő története.</p>
+
 <script>
-  const hely = [47.517997601888915, 18.960150842954743];
+  const hely = [47.51587857646459, 18.960334328856984];
+  const also= [47.516625464049326, 18.97449566751937];
 
   const terkep = L.map("map").setView(hely, 16);
 
-  const vilagos = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    subdomains: "abcd",
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }).addTo(terkep);
-
   const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  });
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(terkep);
 
-  const muhold = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-    maxZoom: 19,
-    attribution: "Tiles &copy; Esri"
-  });
+const muhold = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 19,
+  attribution: "Tiles &copy; Esri"
+});
+
 
   L.control.layers({
-    "Világos térkép": vilagos,
     "OpenStreetMap": osm,
     "Műhold": muhold
   }).addTo(terkep);
@@ -51,7 +74,7 @@
   L.circle(hely, { radius: 100, color: "green", fillOpacity: 0.2 })
     .addTo(terkep)
     .bindPopup("100 méteres környezet");
-  const also = [ALSO_LAT, ALSO_LNG];
+ 
 
   L.marker(also).addTo(terkep).bindPopup("<b>Libegő alsó állomása</b><br>Zugligeti út");
 
